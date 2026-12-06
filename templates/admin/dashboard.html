@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | TASK{% endblock %}
+{% block page_heading %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h2 class="h4 mb-1">Overview</h2>
+    <p class="text-muted small mb-0">Monitor projects, team members, task progress, and overdue items.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'projects:admin_project_create' %}" class="btn btn-outline-primary btn-sm">New Project</a>
+    <a href="{% url 'accounts:admin_user_create' %}" class="btn btn-outline-primary btn-sm">New User</a>
+    <a href="{% url 'tasks:admin_task_create' %}" class="btn btn-primary btn-sm">New Task</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Total Projects</div>
+      <div class="stat-value">{{ total_projects }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Active Users</div>
+      <div class="stat-value">{{ total_users }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Total Tasks</div>
+      <div class="stat-value">{{ total_tasks }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Overdue Tasks</div>
+      <div class="stat-value {% if overdue_count > 0 %}text-danger{% endif %}">{{ overdue_count }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Not Started</div>
+      <div class="stat-value">{{ not_started_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">In Progress</div>
+      <div class="stat-value text-primary">{{ in_progress_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value text-success">{{ completed_count }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card card-clean p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h6 mb-0">Recent Task Activity</h3>
+        <a href="{% url 'tasks:admin_task_list' %}" class="small text-decoration-none">View all tasks</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-clean mb-0">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Project</th>
+              <th>Assigned To</th>
+              <th>Status</th>
+              <th>Deadline</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in recent_tasks %}
+            <tr>
+              <td>
+                <a href="{% url 'tasks:admin_task_edit' t.pk %}" class="fw-medium text-decoration-none">{{ t.title }}</a>
+              </td>
+              <td class="small">{{ t.project.name }}</td>
+              <td class="small">{{ t.assigned_to.username }}</td>
+              <td>
+                <span class="badge badge-status-{{ t.status|lower|cut:'_' }}">{{ t.get_status_display }}</span>
+              </td>
+              <td class="small">
+                {{ t.deadline }}
+                {% if t.is_overdue %}
+                  <span class="badge badge-overdue ms-1">Overdue</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center text-muted py-3">No tasks created yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-clean p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h6 mb-0">Overdue Tasks</h3>
+        <a href="{% url 'tasks:admin_task_list' %}?overdue=1" class="small text-decoration-none">Filter overdue</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-clean mb-0">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Assignee</th>
+              <th>Deadline</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in overdue_tasks %}
+            <tr>
+              <td>
+                <a href="{% url 'tasks:admin_task_edit' t.pk %}" class="fw-medium text-decoration-none">{{ t.title }}</a>
+                <div class="small text-muted">{{ t.project.name }}</div>
+              </td>
+              <td class="small">{{ t.assigned_to.username }}</td>
+              <td class="small text-danger fw-medium">{{ t.deadline }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="text-center text-muted py-3">No overdue tasks.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

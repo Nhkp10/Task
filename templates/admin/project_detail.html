@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} | TASK Admin{% endblock %}
+{% block page_heading %}Project #{{ project.pk }}: {{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+  <div>
+    <h2 class="h4 mb-1">{{ project.name }}</h2>
+    <p class="text-muted mb-2">{{ project.description|default:"No description provided." }}</p>
+    <div class="d-flex flex-wrap gap-3 small text-muted">
+      <span><strong>ID:</strong> #{{ project.pk }}</span>
+      <span><strong>Start:</strong> {{ project.start_date }}</span>
+      <span>
+        <strong>Deadline:</strong> {{ project.deadline }}
+        {% if project.is_overdue %}
+          <span class="badge badge-overdue ms-1">Overdue</span>
+        {% endif %}
+      </span>
+      <span><strong>Status:</strong> {{ project.status_label }}</span>
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'tasks:admin_task_create' %}?project={{ project.pk }}" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg"></i> Add Task
+    </a>
+    <a href="{% url 'projects:admin_project_edit' project.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+    <a href="{% url 'projects:admin_project_delete' project.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+    <a href="{% url 'projects:admin_project_list' %}" class="btn btn-outline-secondary btn-sm">Back</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card card-clean p-3 mb-4">
+      <h3 class="h6 mb-3">Project Members ({{ memberships.count }})</h3>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-clean mb-0">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Added</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in memberships %}
+            <tr>
+              <td>
+                <a href="{% url 'accounts:admin_user_detail' m.user.pk %}" class="text-decoration-none fw-medium">
+                  {{ m.user.username }}
+                </a>
+                {% if m.user.get_full_name %}
+                  <div class="small text-muted">{{ m.user.get_full_name }}</div>
+                {% endif %}
+              </td>
+              <td class="small text-muted">{{ m.added_at|date:"Y-m-d" }}</td>
+              <td class="text-end">
+                <form method="post" action="{% url 'projects:admin_project_remove_member' project.pk m.user.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="text-center text-muted py-3">No members assigned yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="my-2">
+      <h4 class="h6 mb-2">Add Members</h4>
+      {% if member_form.fields.users.queryset.exists %}
+        <form method="post">
+          {% csrf_token %}
+          <div class="border rounded p-2 mb-2 bg-light" style="max-height: 200px; overflow-y: auto;">
+            {% for checkbox in member_form.users %}
+              <div class="form-check">
+                {{ checkbox.tag }}
+                <label class="form-check-label small" for="{{ checkbox.id_for_label }}">
+                  {{ checkbox.choice_label }}
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+          {% if member_form.users.errors %}
+            <div class="text-danger small mb-2">{{ member_form.users.errors.0 }}</div>
+          {% endif %}
+          <button type="submit" class="btn btn-primary btn-sm">Add Selected Users</button>
+        </form>
+      {% else %}
+        <p class="text-muted small mb-0">All active users are already members of this project.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card card-clean p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h6 mb-0">Project Tasks ({{ tasks.count }})</h3>
+        <a href="{% url 'tasks:admin_task_create' %}?project={{ project.pk }}" class="btn btn-outline-primary btn-sm">New Task</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-clean mb-0">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Assigned To</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Deadline</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in tasks %}
+            <tr>
+              <td class="fw-medium">{{ t.title }}</td>
+              <td class="small">{{ t.assigned_to.username }}</td>
+              <td><span class="badge badge-priority-{{ t.priority|lower }}">{{ t.get_priority_display }}</span></td>
+              <td><span class="badge badge-status-{{ t.status|lower|cut:'_' }}">{{ t.get_status_display }}</span></td>
+              <td class="small">
+                {{ t.deadline }}
+                {% if t.is_overdue %}
+                  <span class="badge badge-overdue ms-1">Overdue</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <a href="{% url 'tasks:admin_task_edit' t.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="text-center text-muted py-3">No tasks created for this project yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

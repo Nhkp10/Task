@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}{{ target_user.username }} | TASK Admin{% endblock %}
+{% block page_heading %}User Profile{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h2 class="h4 mb-1">{{ target_user.get_full_name|default:target_user.username }}</h2>
+    <div class="text-muted small">
+      @{{ target_user.username }} &middot; {{ target_user.email|default:"No email" }}
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'accounts:admin_user_edit' target_user.pk %}" class="btn btn-outline-primary btn-sm">Edit User</a>
+    <a href="{% url 'accounts:admin_user_reset_password' target_user.pk %}" class="btn btn-outline-warning btn-sm">Reset Password</a>
+    <a href="{% url 'accounts:admin_user_list' %}" class="btn btn-outline-secondary btn-sm">Back to Users</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Role</div>
+      <div class="fw-semibold fs-5">
+        {% if target_user.is_staff or target_user.is_superuser %}Admin{% else %}Regular User{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Account Status</div>
+      <div class="fw-semibold fs-5">
+        {% if target_user.is_active %}
+          <span class="text-success">Active</span>
+        {% else %}
+          <span class="text-danger">Inactive</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-clean stat-card">
+      <div class="stat-label">Assigned Projects</div>
+      <div class="stat-value">{{ memberships.count }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card card-clean p-3">
+      <h3 class="h6 mb-3">Assigned Projects</h3>
+      <div class="table-responsive">
+        <table class="table table-sm table-clean mb-0">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Deadline</th>
+              <th>Added</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in memberships %}
+            <tr>
+              <td>
+                <a href="{% url 'projects:admin_project_detail' m.project.pk %}" class="text-decoration-none">
+                  #{{ m.project.pk }} {{ m.project.name }}
+                </a>
+              </td>
+              <td class="small">{{ m.project.deadline }}</td>
+              <td class="small text-muted">{{ m.added_at|date:"Y-m-d" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="text-center text-muted py-3">Not assigned to any projects.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card card-clean p-3">
+      <h3 class="h6 mb-3">Assigned Tasks</h3>
+      <div class="table-responsive">
+        <table class="table table-sm table-clean mb-0">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Project</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Deadline</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in assigned_tasks %}
+            <tr>
+              <td class="fw-medium">{{ t.title }}</td>
+              <td class="small">{{ t.project.name }}</td>
+              <td><span class="badge badge-priority-{{ t.priority|lower }}">{{ t.get_priority_display }}</span></td>
+              <td>
+                <span class="badge badge-status-{{ t.status|lower|cut:'_' }}">
+                  {{ t.get_status_display }}
+                </span>
+              </td>
+              <td class="small">
+                {{ t.deadline }}
+                {% if t.is_overdue %}
+                  <span class="badge badge-overdue ms-1">Overdue</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center text-muted py-3">No tasks assigned.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

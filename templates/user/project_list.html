@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}My Projects | TASK{% endblock %}
+{% block page_heading %}My Projects{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <h2 class="h5 mb-0">Assigned Projects</h2>
+  <p class="text-muted small mb-0">Projects where you are an assigned team member.</p>
+</div>
+
+<div class="row g-3">
+  {% for row in project_rows %}
+  <div class="col-md-6">
+    <div class="card card-clean p-3 h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <h3 class="h6 mb-0">
+            <a href="{% url 'projects:user_project_detail' row.project.pk %}" class="text-decoration-none">
+              {{ row.project.name }}
+            </a>
+          </h3>
+          <span class="badge bg-light text-dark border">{{ row.project.status_label }}</span>
+        </div>
+        <p class="text-muted small mb-3">{{ row.project.description|default:"No description provided."|truncatewords:25 }}</p>
+      </div>
+      <div>
+        <div class="d-flex justify-content-between align-items-center small text-muted mb-2">
+          <span>
+            <strong>Deadline:</strong> {{ row.project.deadline }}
+            {% if row.project.is_overdue %}
+              <span class="badge badge-overdue ms-1">Overdue</span>
+            {% endif %}
+          </span>
+          <span><strong>My Tasks:</strong> {{ row.completed_count }} / {{ row.task_count }} done</span>
+        </div>
+        <a href="{% url 'projects:user_project_detail' row.project.pk %}" class="btn btn-outline-primary btn-sm">View Project &amp; Tasks</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="card card-clean p-4 text-center text-muted">
+      You have not been assigned to any projects yet.
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

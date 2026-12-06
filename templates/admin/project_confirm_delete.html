@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Delete Project | TASK Admin{% endblock %}
+{% block page_heading %}Confirm Project Deletion{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card card-clean p-4">
+      <h2 class="h5 text-danger mb-2">Delete Project</h2>
+      <p class="mb-3">
+        Are you sure you want to delete project <strong>#{{ project.pk }} {{ project.name }}</strong>?
+        All associated tasks and memberships will also be removed.
+      </p>
+      <form method="post">
+        {% csrf_token %}
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-danger">Confirm Delete</button>
+          <a href="{% url 'projects:admin_project_detail' project.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

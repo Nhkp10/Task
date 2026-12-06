@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Access Denied | TASK{% endblock %}
+{% block page_heading %}Access Denied{% endblock %}
+
+{% block content %}
+<div class="card card-clean p-4 text-center mx-auto" style="max-width: 520px;">
+  <h2 class="h4 text-danger mb-2">403 — Access Denied</h2>
+  <p class="text-muted mb-3">You do not have permission to view this page or perform this action.</p>
+  <div>
+    <a href="{% url 'accounts:home' %}" class="btn btn-primary btn-sm">Return to Dashboard</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block auth_content %}
+<div class="auth-wrapper">
+  <div class="card card-clean p-4 text-center auth-card">
+    <h2 class="h4 text-danger mb-2">403 — Access Denied</h2>
+    <p class="text-muted mb-3">You do not have permission to view this page.</p>
+    <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-sm">Go to Login</a>
+  </div>
+</div>
+{% endblock %}
