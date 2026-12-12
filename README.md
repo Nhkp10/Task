@@ -1,6 +1,7 @@
+
 # TASK — Simple Role-Based Project & Task Management System
 
-## 1. Project Introduction
+## 1. Project INTRODUCTION
 
 **TASK** is a lightweight, role-based project and task management web application built with Python and Django. It is designed as a clean internal company tool with two strictly separated interfaces:
 
