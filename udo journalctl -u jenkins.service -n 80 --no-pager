@@ -1,0 +1,616 @@
+Dec 08 19:22:57 ip-10-0-8-18 systemd[1]: Starting jenkins.service - Jenkins Continuous Integration Server...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18298.[0m
+Dec 08 19:22:57 ip-10-0-8-18 jenkins[7001]: Running from: /usr/share/java/jenkins.war
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: 2026-12-08 19:22:58.408+0000 [id=1]        INFO        winstone.Logger#logInternal: Beginning extraction from war file
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: 2026-12-08 19:22:58.865+0000 [id=1]        WARNING        o.e.j.ee9.nested.ContextHandler#setContextPath: Empty contextPath
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: 2026-12-08 19:22:58.932+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStart: jetty-12.1.14; built: 2026-10-02T05:48:05.032Z; git: 15cecbd757a2f6b0fdc6a8944f4c6d0020b17da0; jvm 21.0.13.1+2-1-26.04.1-Ubuntu
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: 2026-12-08 19:22:58.943+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStop: Stopped oejs.Server@6ed3f258{STOPPING}[12.1.14,sto=0]
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: 2026-12-08 19:22:58.944+0000 [id=1]        INFO        winstone.Logger#logInternal: Jetty shutdown successfully
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: java.io.IOException: Failed to start Jetty
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at executable.Main.main(Main.java:355)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         ... 4 more
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: Caused by: java.net.BindException: Address already in use
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         ... 19 more
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: 2026-12-08 19:22:58.945+0000 [id=1]        SEVERE        winstone.Logger#logInternal: Container startup failed
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: java.net.BindException: Address already in use
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: Caused: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]: Caused: java.io.IOException: Failed to start Jetty
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:22:58 ip-10-0-8-18 jenkins[7001]:         at executable.Main.main(Main.java:355)
+Dec 08 19:22:58 ip-10-0-8-18 systemd[1]: [0;1;39m[0;1;31m[0;1;39mjenkins.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit jenkins.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Dec 08 19:22:58 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:22:58 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18298 and the job result is failed.[0m
+Dec 08 19:22:58 ip-10-0-8-18 systemd[1]: jenkins.service: Consumed 1.763s CPU time over 1.075s wall clock time, 137.8M memory peak.
+[0;38:5:245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service completed and consumed the indicated resources.[0m
+Dec 08 19:22:59 ip-10-0-8-18 systemd[1]: jenkins.service: Scheduled restart job, restart counter is at 1.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit jenkins.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Dec 08 19:22:59 ip-10-0-8-18 systemd[1]: Starting jenkins.service - Jenkins Continuous Integration Server...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18446.[0m
+Dec 08 19:22:59 ip-10-0-8-18 jenkins[7045]: Running from: /usr/share/java/jenkins.war
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: 2026-12-08 19:23:00.062+0000 [id=1]        INFO        winstone.Logger#logInternal: Beginning extraction from war file
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: 2026-12-08 19:23:00.200+0000 [id=1]        WARNING        o.e.j.ee9.nested.ContextHandler#setContextPath: Empty contextPath
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: 2026-12-08 19:23:00.351+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStart: jetty-12.1.14; built: 2026-10-02T05:48:05.032Z; git: 15cecbd757a2f6b0fdc6a8944f4c6d0020b17da0; jvm 21.0.13.1+2-1-26.04.1-Ubuntu
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: 2026-12-08 19:23:00.371+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStop: Stopped oejs.Server@291b4bf5{STOPPING}[12.1.14,sto=0]
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: 2026-12-08 19:23:00.374+0000 [id=1]        INFO        winstone.Logger#logInternal: Jetty shutdown successfully
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         ... 4 more
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: Caused by: java.net.BindException: Address already in use
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         ... 19 more
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: 2026-12-08 19:23:00.380+0000 [id=1]        SEVERE        winstone.Logger#logInternal: Container startup failed
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: java.net.BindException: Address already in use
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: Caused: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]: Caused: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7045]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:00 ip-10-0-8-18 systemd[1]: [0;1;39m[0;1;31m[0;1;39mjenkins.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit jenkins.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Dec 08 19:23:00 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:00 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18446 and the job result is failed.[0m
+Dec 08 19:23:00 ip-10-0-8-18 systemd[1]: jenkins.service: Consumed 1.341s CPU time over 1.450s wall clock time, 61.9M memory peak.
+[0;38:5:245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service completed and consumed the indicated resources.[0m
+Dec 08 19:23:00 ip-10-0-8-18 systemd[1]: jenkins.service: Scheduled restart job, restart counter is at 2.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit jenkins.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Dec 08 19:23:00 ip-10-0-8-18 systemd[1]: Starting jenkins.service - Jenkins Continuous Integration Server...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18594.[0m
+Dec 08 19:23:00 ip-10-0-8-18 jenkins[7133]: Running from: /usr/share/java/jenkins.war
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: 2026-12-08 19:23:01.436+0000 [id=1]        INFO        winstone.Logger#logInternal: Beginning extraction from war file
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: 2026-12-08 19:23:01.514+0000 [id=1]        WARNING        o.e.j.ee9.nested.ContextHandler#setContextPath: Empty contextPath
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: 2026-12-08 19:23:01.598+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStart: jetty-12.1.14; built: 2026-10-02T05:48:05.032Z; git: 15cecbd757a2f6b0fdc6a8944f4c6d0020b17da0; jvm 21.0.13.1+2-1-26.04.1-Ubuntu
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: 2026-12-08 19:23:01.606+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStop: Stopped oejs.Server@291b4bf5{STOPPING}[12.1.14,sto=0]
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: 2026-12-08 19:23:01.607+0000 [id=1]        INFO        winstone.Logger#logInternal: Jetty shutdown successfully
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         ... 4 more
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: Caused by: java.net.BindException: Address already in use
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         ... 19 more
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: 2026-12-08 19:23:01.608+0000 [id=1]        SEVERE        winstone.Logger#logInternal: Container startup failed
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: java.net.BindException: Address already in use
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: Caused: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]: Caused: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7133]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:01 ip-10-0-8-18 systemd[1]: [0;1;39m[0;1;31m[0;1;39mjenkins.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit jenkins.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Dec 08 19:23:01 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:01 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18594 and the job result is failed.[0m
+Dec 08 19:23:01 ip-10-0-8-18 systemd[1]: jenkins.service: Consumed 1.369s CPU time over 1.220s wall clock time, 62M memory peak.
+[0;38:5:245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service completed and consumed the indicated resources.[0m
+Dec 08 19:23:01 ip-10-0-8-18 systemd[1]: jenkins.service: Scheduled restart job, restart counter is at 3.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit jenkins.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Dec 08 19:23:01 ip-10-0-8-18 systemd[1]: Starting jenkins.service - Jenkins Continuous Integration Server...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18742.[0m
+Dec 08 19:23:01 ip-10-0-8-18 jenkins[7185]: Running from: /usr/share/java/jenkins.war
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: 2026-12-08 19:23:02.422+0000 [id=1]        INFO        winstone.Logger#logInternal: Beginning extraction from war file
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: 2026-12-08 19:23:02.503+0000 [id=1]        WARNING        o.e.j.ee9.nested.ContextHandler#setContextPath: Empty contextPath
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: 2026-12-08 19:23:02.597+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStart: jetty-12.1.14; built: 2026-10-02T05:48:05.032Z; git: 15cecbd757a2f6b0fdc6a8944f4c6d0020b17da0; jvm 21.0.13.1+2-1-26.04.1-Ubuntu
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: 2026-12-08 19:23:02.607+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStop: Stopped oejs.Server@291b4bf5{STOPPING}[12.1.14,sto=0]
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: 2026-12-08 19:23:02.608+0000 [id=1]        INFO        winstone.Logger#logInternal: Jetty shutdown successfully
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         ... 4 more
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: Caused by: java.net.BindException: Address already in use
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         ... 19 more
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: 2026-12-08 19:23:02.610+0000 [id=1]        SEVERE        winstone.Logger#logInternal: Container startup failed
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: java.net.BindException: Address already in use
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: Caused: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]: Caused: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7185]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:02 ip-10-0-8-18 systemd[1]: [0;1;39m[0;1;31m[0;1;39mjenkins.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit jenkins.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Dec 08 19:23:02 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:02 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18742 and the job result is failed.[0m
+Dec 08 19:23:02 ip-10-0-8-18 systemd[1]: jenkins.service: Consumed 1.335s CPU time over 993ms wall clock time, 67.3M memory peak.
+[0;38:5:245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service completed and consumed the indicated resources.[0m
+Dec 08 19:23:02 ip-10-0-8-18 systemd[1]: jenkins.service: Scheduled restart job, restart counter is at 4.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit jenkins.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Dec 08 19:23:02 ip-10-0-8-18 systemd[1]: Starting jenkins.service - Jenkins Continuous Integration Server...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18890.[0m
+Dec 08 19:23:02 ip-10-0-8-18 jenkins[7227]: Running from: /usr/share/java/jenkins.war
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: 2026-12-08 19:23:03.443+0000 [id=1]        INFO        winstone.Logger#logInternal: Beginning extraction from war file
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: 2026-12-08 19:23:03.507+0000 [id=1]        WARNING        o.e.j.ee9.nested.ContextHandler#setContextPath: Empty contextPath
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: 2026-12-08 19:23:03.595+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStart: jetty-12.1.14; built: 2026-10-02T05:48:05.032Z; git: 15cecbd757a2f6b0fdc6a8944f4c6d0020b17da0; jvm 21.0.13.1+2-1-26.04.1-Ubuntu
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: 2026-12-08 19:23:03.606+0000 [id=1]        INFO        org.eclipse.jetty.server.Server#doStop: Stopped oejs.Server@291b4bf5{STOPPING}[12.1.14,sto=0]
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: 2026-12-08 19:23:03.607+0000 [id=1]        INFO        winstone.Logger#logInternal: Jetty shutdown successfully
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         ... 4 more
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: Caused by: java.net.BindException: Address already in use
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         ... 19 more
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: 2026-12-08 19:23:03.610+0000 [id=1]        SEVERE        winstone.Logger#logInternal: Container startup failed
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: java.net.BindException: Address already in use
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.Net.bind0(Native Method)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.Net.bind(Net.java:577)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:344)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:301)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: Caused: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:8080
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:349)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:313)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:617)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.server.Server.doStart(Server.java:613)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:92)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:193)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]: Caused: java.io.IOException: Failed to start Jetty
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//winstone.Launcher.<init>(Launcher.java:197)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at Jenkins Main ClassLoader//winstone.Launcher.main(Launcher.java:493)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Dec 08 19:23:03 ip-10-0-8-18 jenkins[7227]:         at executable.Main.main(Main.java:355)
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: [0;1;39m[0;1;31m[0;1;39mjenkins.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit jenkins.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 18890 and the job result is failed.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: jenkins.service: Consumed 1.328s CPU time over 998ms wall clock time, 62.5M memory peak.
+[0;38:5:245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service completed and consumed the indicated resources.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: jenkins.service: Scheduled restart job, restart counter is at 5.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit jenkins.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Start request repeated too quickly.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 19038 and the job result is failed.[0m
+Dec 08 19:23:03 ip-10-0-8-18 systemd[1]: jenkins.service: Consumed 1.328s CPU time over 270ms wall clock time, 62.5M memory peak.
+[0;38:5:245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service completed and consumed the indicated resources.[0m
+Dec 08 19:23:06 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Start request repeated too quickly.[0m
+Dec 08 19:23:06 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:06 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 19633 and the job result is failed.[0m
+Dec 08 19:23:31 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Start request repeated too quickly.[0m
+Dec 08 19:23:31 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:31 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 19781 and the job result is failed.[0m
+Dec 08 19:23:45 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Start request repeated too quickly.[0m
+Dec 08 19:23:45 ip-10-0-8-18 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mjenkins.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit jenkins.service has entered the 'failed' state with result 'exit-code'.[0m
+Dec 08 19:23:45 ip-10-0-8-18 systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start jenkins.service - Jenkins Continuous Integration Server.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit jenkins.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit jenkins.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 20376 and the job result is failed.[0m
