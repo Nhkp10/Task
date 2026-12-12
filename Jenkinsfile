@@ -14,5 +14,12 @@ pipeline {
             }
         }
 
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t nhkp/task:${BUILD_NUMBER} .'
+                sh 'docker tag nhkp/task:${BUILD_NUMBER} nhkp/task:latest'
+            }
+        }
+
     }
 }
