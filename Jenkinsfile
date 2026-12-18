@@ -49,5 +49,19 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to EC2') {
+            steps {
+                sh '''
+                    cd /home/ubuntu/Task
+
+                    export IMAGE_TAG=${BUILD_NUMBER}
+
+                    docker compose pull web
+
+                    docker compose up -d --force-recreate web
+                '''
+            }
+        }
     }
 }
