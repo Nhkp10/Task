@@ -32,5 +32,22 @@ pipeline {
                 }
             }
         }
+
+        stage('Docker Hub Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKERHUB_USER',
+                    passwordVariable: 'DOCKERHUB_TOKEN'
+                )]) {
+                    sh '''
+                        echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+                        docker push nhkp/task:${BUILD_NUMBER}
+                        docker push nhkp/task:latest
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 }
