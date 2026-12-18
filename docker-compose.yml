@@ -1,6 +1,6 @@
 services:
   web:
-    build: .
+    image: nhkp/task:${IMAGE_TAG:-latest}
     ports:
       - "8000:8000"
     env_file:
