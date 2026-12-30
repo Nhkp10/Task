@@ -16,8 +16,10 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t nhkp/task:${BUILD_NUMBER} .'
-                sh 'docker tag nhkp/task:${BUILD_NUMBER} nhkp/task:latest'
+                sh '''
+                    docker build -t nhkp/task:${BUILD_NUMBER} .
+                    docker tag nhkp/task:${BUILD_NUMBER} nhkp/task:latest
+                '''
             }
         }
 
@@ -40,6 +42,14 @@ pipeline {
     }
 }
 
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
         stage('Docker Hub Push') {
             steps {
                 withCredentials([usernamePassword(
@@ -49,8 +59,10 @@ pipeline {
                 )]) {
                     sh '''
                         echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+
                         docker push nhkp/task:${BUILD_NUMBER}
                         docker push nhkp/task:latest
+
                         docker logout
                     '''
                 }
@@ -69,6 +81,20 @@ pipeline {
                     docker compose up -d --force-recreate web
                 '''
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'FAILURE: Pipeline execution failed. Check the console output.'
+        }
+
+        always {
+            echo 'Pipeline execution finished.'
         }
     }
 }
